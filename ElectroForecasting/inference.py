@@ -5,6 +5,8 @@ import pickle
 import uvicorn
 from datetime import date
 
+import utils.transport
+import utils.session
 app = FastAPI()
 
 class ForecastRequest(BaseModel):
@@ -33,4 +35,4 @@ def predict(request: ForecastRequest):
     return prediction[['ds', 'yhat']].to_dict(orient='records')
 
 if __name__ == '__main__':
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=80)
